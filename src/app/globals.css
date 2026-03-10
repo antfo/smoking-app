@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --font-display: 'Fraunces', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --sage-50: #f4f9f4;
+  --sage-500: #468d46;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #f8faf8;
+  color: #1d3c1d;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Animated gradient background */
+.hero-bg {
+  background: linear-gradient(135deg, #e8f5e8 0%, #f0f9f0 30%, #e6f3f8 60%, #f5f0ff 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Particle dots */
+.dot-pattern {
+  background-image: radial-gradient(circle, #468d4620 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0f4f0; }
+::-webkit-scrollbar-thumb { background: #9dca9d; border-radius: 3px; }
+
+/* Smooth number counter */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stat-num {
+  animation: countUp 0.6s ease-out forwards;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(70, 141, 70, 0.12);
+}
+
+/* Smoke particle animation */
+@keyframes smokeRise {
+  0%   { opacity: 0.6; transform: translateY(0) scale(1); }
+  100% { opacity: 0;   transform: translateY(-80px) scale(2.5); }
+}
+
+.smoke-particle {
+  animation: smokeRise 2.5s ease-out infinite;
+}
+.smoke-particle:nth-child(2) { animation-delay: 0.8s; }
+.smoke-particle:nth-child(3) { animation-delay: 1.6s; }
+
+/* Progress bar fill */
+@keyframes fillBar {
+  from { width: 0%; }
+  to   { width: var(--target-width); }
+}
+
+.fill-bar {
+  animation: fillBar 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.3s;
+  width: 0%;
+}
+
+/* Ticker counter */
+@keyframes tickUp {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+.tick {
+  animation: tickUp 0.15s ease-in-out;
+}
+
+/* Breath circle */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50%       { transform: scale(1.15); opacity: 1; }
+}
+
+.breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* Line through text */
+.line-through-anim {
+  position: relative;
+}
+.line-through-anim::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  height: 2px;
+  background: #468d46;
+  width: 0;
+  transition: width 0.8s ease 0.5s;
+}
+.line-through-anim.struck::after {
+  width: 100%;
+}
